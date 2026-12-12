@@ -57,13 +57,20 @@ set parallel = 0
 set sruncpu = "srun --cpus-per-task=20"
 set srungpu = "srun --partition=gpu --gres=gpu:1"
 set CUDA = CUDA
-set wget = "wget --no-check-certificate"
+set wget = "wget"
 
 set debug = 0
 set fast = 0
 
 set tempfile = /dev/shm/${USER}/temp_m2d_$$_
 mkdir -p /dev/shm/${USER}
+if (! $?CCP4_SCR) then
+    if ($?TMPDIR) then
+        setenv CCP4_SCR $TMPDIR
+    else
+        setenv CCP4_SCR /tmp
+    endif
+endif
 mkdir -p ${CCP4_SCR}
 if( ! -e /dev/shm/${USER}) set tempfile = ./tempfile_m2d_$$_
 
