@@ -14,7 +14,7 @@ wget https://bl831.als.lbl.gov/~jamesh/challenge/twoconf/longrangetraps.pdb
 #./confpdb2diffuse_runme.com lotswrong.pdb outfile=sqrtIdiffuse_lotswrong.mtz
 #./confpdb2diffuse_runme.com longrangetraps.pdb outfile=sqrtIdiffuse_lrt.mtz
 
-./twomtzs2dataset_runme.com ./nonoise.mtz ./sqrtIdiffuse4x_groundtruth.mtz \
+./twomtzs2dataset_runme.com ./nonoise.mtz ./sqrtIdiffuse_groundtruth.mtz \
  outprefix=./fakedata/diffuse/1aho/untangle_gt/360/sample \
   missets=10,20,30 \
   phi_range=360 osc=1 exposure=0.1 \
@@ -23,7 +23,7 @@ wget https://bl831.als.lbl.gov/~jamesh/challenge/twoconf/longrangetraps.pdb
   parallel=1 spot_scale=1 diffuse_scale=1 background_scale=1 \
   seed=1 |& tee twomtz2dataset_nonoise.log
   
-./twomtzs2dataset_runme.com ./nonoise.mtz ./sqrtIdiffuse4x_groundtruth.mtz \
+./twomtzs2dataset_runme.com ./nonoise.mtz ./sqrtIdiffuse_groundtruth.mtz \
  outprefix=./fakedata/diffuse/1aho/untangle_gt/360/background \
   missets=10,20,30 \
   phi_range=360 osc=1 exposure=0.1 \
